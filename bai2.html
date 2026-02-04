@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let arr = [];
+
+for (let i = 0; i < 10; i++) {
+  let x;
+  let isDuplicate;
+
+  do {
+    x = parseInt(prompt(`Nhập số nguyên khác nhau thứ ${i + 1}: `), 10);
+
+    isDuplicate = false;
+    for (let j = 0; j < arr.length; j++) {
+      if (arr[j] === x) {
+        isDuplicate = true;
+        break;
+      }
+    }
+  } while (isNaN(x) || isDuplicate);
+
+  arr.push(x);
+}
+
+if (arr.length === 0) {
+  console.log("Không có số lớn nhất");
+} else {
+  let max = arr[0];
+  let pos = 0;
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > max) {
+      max = arr[i];
+      pos = i;
+    }
+  }
+
+  console.log(`Số lớn nhất: ${max}`);
+  console.log(`Vị trí: ${pos}`);
+}
+
+    </script>
+</body>
+</html>

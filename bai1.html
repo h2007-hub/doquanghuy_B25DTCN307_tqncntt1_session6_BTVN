@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let arr = [];
+let n;
+
+do {
+  n = parseInt(prompt("Nhập số lượng phần tử (ví dụ 10): "), 10);
+} while (isNaN(n) || n <= 0);
+
+for (let i = 0; i < n; i++) {
+  let x;
+  do {
+    x = parseInt(prompt(`Nhập số nguyên thứ ${i + 1}: `), 10);
+  } while (isNaN(x));
+  arr.push(x);
+}
+
+let result = "";
+let found = false;
+
+for (let i = 0; i < arr.length; i++) {
+  if (arr[i] >= 10) {
+    if (found) result += " ";
+    result += arr[i];
+    found = true;
+  }
+}
+
+if (found) {
+  console.log(result);
+} else {
+  console.log("Không có số nào lớn hơn 10");
+}
+
+    </script>
+</body>
+</html>
